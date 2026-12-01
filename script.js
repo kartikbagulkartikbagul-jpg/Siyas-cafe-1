@@ -1,220 +1,264 @@
 
-const whatsappNumber = "917972133833";
+const WHATSAPP_NUMBER = "917972133833";
 
-const foods = [
-  // HOT BEVERAGES
-  { id: 1, name: "Adrak Tea", category: "Hot Beverages", price: 20, emoji: "🍵" },
-  { id: 2, name: "Lemon / Green / Black Tea", category: "Hot Beverages", price: 25, emoji: "🍵" },
-  { id: 3, name: "Hot Coffee", category: "Hot Beverages", price: 30, emoji: "☕" },
-  { id: 4, name: "Hot Choco Coffee", category: "Hot Beverages", price: 45, emoji: "☕" },
+const menuData = {
+  "Hot Beverages": [
+    ["Adrak Tea",20],["Lemon Tea",25],["Green Tea",25],
+    ["Black Tea",25],["Hot Coffee",30],["Hot Choco Coffee",45]
+  ],
+  "Fries": [
+    ["Peri Peri Fries",90],["Classic Fries",70],["Cheesy Fries",109]
+  ],
+  "Cold Coffee": [
+    ["Classic Cold Coffee",70],["Chocolate Cold Coffee",85]
+  ],
+  "Mojita": [
+    ["Peach Mojita",80],["Blueberry Mojita",80],
+    ["Green Apple Mojita",80],["Red Melon Mojita",80],
+    ["Masala Mint Mojita",80],["Virgin Mint Mojita",80]
+  ],
+  "Pizza": [
+    ["Cheese Pizza",109],["Margherita Pizza",119],
+    ["Cheese Tomato Onion Pizza",139],["Corn Pizza",149],
+    ["Tandoori Panner Pizza",170],["Veggie Panner Pizza",180],
+    ["Veg Loaded Pizza",199]
+  ],
+  "Double Decker Pizza": [
+    ["Margherita DD",79],["Corn DD",99],
+    ["Veg Loaded DD",109],["Tandoori Panner DD",119]
+  ],
+  "Pasta": [
+    ["White Sauce Pasta",100],["Tangy Tomato Pasta",120]
+  ],
+  "Momos": [
+    ["Veg Momos",99],["Panner Momos",109],["Cheese Momos",139]
+  ],
+  "Maggi": [
+    ["Classic Maggi",50],["Veg Maggi",60],["Cheese Maggi",70]
+  ],
+  "Sandwich": [
+    ["Veg Grill Sandwich",89],["Veg Cheese Grill",99],
+    ["Corn Cheese Sandwich",109],["Tandoori Panner Sandwich",120],
+    ["Jumbo Sandwich",149]
+  ],
+  "Burger": [
+    ["Veg Classic Burger",70],["Veg Cheese Burger",100],
+    ["Veg Tandoori Burger",120],["Panner Tandoori Burger",140]
+  ],
+  "Toast": [
+    ["Chilly Cheese Toast",100]
+  ],
+  "Shakes": [
+    ["Strawberry Shake",69],["Mango Shake",69],
+    ["Pineapple Shake",69],["Rose Shake",79],
+    ["Chocolate Shake",69],["Dark Chocolate Shake",89],
+    ["KitKat Shake",89],["Oreo Shake",89],
+    ["Brownie Shake",119],["Nutella Shake",129],
+    ["Blueberry Shake",79]
+  ],
+  "Chocolicious": [
+    ["Chocolate Shake",70],["Dark Chocolate",90],
+    ["Roserio Shake",90],["KitKat Shake",90],
+    ["Oreo Shake",90],["Brownie Shake",120],
+    ["Nutella Shake",120]
+  ]
+};
 
-  // FRIES
-  { id: 5, name: "Peri Peri Fries", category: "Fries", price: 90, emoji: "🍟" },
-  { id: 6, name: "Classic Fries", category: "Fries", price: 70, emoji: "🍟" },
-  { id: 7, name: "Cheesy Fries", category: "Fries", price: 109, emoji: "🍟" },
+let cart = {};
+let activeCategory = Object.keys(menuData)[0];
 
-  // COLD COFFEE
-  { id: 8, name: "Classic Cold Coffee", category: "Cold Coffee", price: 70, emoji: "🥤" },
-  { id: 9, name: "Chocolate Cold Coffee", category: "Cold Coffee", price: 85, emoji: "🥤" },
+const menuElement = document.getElementById("menu");
+const categoryElement = document.getElementById("categories");
+const cartModal = document.getElementById("cart-modal");
 
-  // MOJITA
-  { id: 10, name: "Peach", category: "Mojita", price: 80, emoji: "🍹" },
-  { id: 11, name: "Blueberry", category: "Mojita", price: 80, emoji: "🍹" },
-  { id: 12, name: "Green Apple", category: "Mojita", price: 80, emoji: "🍹" },
-  { id: 13, name: "Red Melon", category: "Mojita", price: 80, emoji: "🍹" },
-  { id: 14, name: "Masala Mint", category: "Mojita", price: 80, emoji: "🍹" },
-  { id: 15, name: "Virgin Mint", category: "Mojita", price: 80, emoji: "🍹" },
+function money(amount) {
+  return "₹" + amount;
+}
 
-  // PIZZA
-  { id: 16, name: "Cheese Pizza", category: "Pizza", price: 109, emoji: "🍕" },
-  { id: 17, name: "Margherita", category: "Pizza", price: 119, emoji: "🍕" },
-  { id: 18, name: "Cheese Tomato Onion", category: "Pizza", price: 139, emoji: "🍕" },
-  { id: 19, name: "Corn Pizza", category: "Pizza", price: 149, emoji: "🍕" },
-  { id: 20, name: "Tandoori Panner", category: "Pizza", price: 170, emoji: "🍕" },
-  { id: 21, name: "Veggie Panner", category: "Pizza", price: 180, emoji: "🍕" },
-  { id: 22, name: "Veg Loaded Pizza", category: "Pizza", price: 199, emoji: "🍕" },
+function getQuantity(name) {
+  return cart[name] ? cart[name].qty : 0;
+}
 
-  // DOUBLE DECKER BREAD PIZZA
-  { id: 23, name: "Margherita DD", category: "Double Decker", price: 79, emoji: "🍞" },
-  { id: 24, name: "Corn DD", category: "Double Decker", price: 99, emoji: "🍞" },
-  { id: 25, name: "Veg Loaded DD", category: "Double Decker", price: 109, emoji: "🍞" },
-  { id: 26, name: "Tandoori Panner DD", category: "Double Decker", price: 119, emoji: "🍞" },
+// QR table selection
+const params = new URLSearchParams(window.location.search);
+const qrTable = params.get("table");
+const tableSelect = document.getElementById("table");
 
-  // PASTA
-  { id: 27, name: "White Sauce", category: "Pasta", price: 100, emoji: "🍝" },
-  { id: 28, name: "Tangy Tomato Pasta", category: "Pasta", price: 120, emoji: "🍝" },
+if (qrTable && [...tableSelect.options].some(o => o.value === qrTable)) {
+  tableSelect.value = qrTable;
+}
 
-  // MOMOS
-  { id: 29, name: "Veg Momos", category: "Momos", price: 99, emoji: "🥟" },
-  { id: 30, name: "Panner Momos", category: "Momos", price: 109, emoji: "🥟" },
-  { id: 31, name: "Cheese Momos", category: "Momos", price: 139, emoji: "🥟" },
-
-  // MAGGI
-  { id: 32, name: "Classic Maggi", category: "Maggi", price: 50, emoji: "🍜" },
-  { id: 33, name: "Veg Maggi", category: "Maggi", price: 60, emoji: "🍜" },
-  { id: 34, name: "Cheese Maggi", category: "Maggi", price: 70, emoji: "🍜" },
-
-  // SANDWICH
-  { id: 35, name: "Veg Grill", category: "Sandwich", price: 89, emoji: "🥪" },
-  { id: 36, name: "Veg Cheese Grill", category: "Sandwich", price: 99, emoji: "🥪" },
-  { id: 37, name: "Corn Cheese", category: "Sandwich", price: 109, emoji: "🥪" },
-  { id: 38, name: "Tandoori Panner", category: "Sandwich", price: 120, emoji: "🥪" },
-  { id: 39, name: "Jumbo Sandwich", category: "Sandwich", price: 149, emoji: "🥪" },
-
-  // BURGER
-  { id: 40, name: "Veg Classic", category: "Burger", price: 70, emoji: "🍔" },
-  { id: 41, name: "Veg Cheese Burger", category: "Burger", price: 100, emoji: "🍔" },
-  { id: 42, name: "Veg Tandoori", category: "Burger", price: 120, emoji: "🍔" },
-  { id: 43, name: "Panner Tandoori", category: "Burger", price: 140, emoji: "🍔" },
-
-  // TOAST
-  { id: 44, name: "Chilly Cheese Toast", category: "Toast", price: 100, emoji: "🍞" },
-
-  // SHAKES
-  { id: 45, name: "Strawberry Shake", category: "Shakes", price: 69, emoji: "🥤" },
-  { id: 46, name: "Mango Shake", category: "Shakes", price: 69, emoji: "🥤" },
-  { id: 47, name: "Pineapple Shake", category: "Shakes", price: 69, emoji: "🥤" },
-  { id: 48, name: "Rose Shake", category: "Shakes", price: 79, emoji: "🥤" },
-  { id: 49, name: "Chocolate Shake", category: "Shakes", price: 69, emoji: "🥤" },
-  { id: 50, name: "Dark Chocolate", category: "Shakes", price: 89, emoji: "🥤" },
-  { id: 51, name: "KitKat / Oreo", category: "Shakes", price: 89, emoji: "🥤" },
-  { id: 52, name: "Brownie Shake", category: "Shakes", price: 119, emoji: "🥤" },
-  { id: 53, name: "Nutella Shake", category: "Shakes", price: 129, emoji: "🥤" },
-  { id: 54, name: "Blueberry Shake", category: "Shakes", price: 79, emoji: "🥤" },
-
-  // CHOCOLICIOUS
-  { id: 55, name: "Chocolate Shake", category: "Chocolicious", price: 70, emoji: "🥤" },
-  { id: 56, name: "Dark Chocolate", category: "Chocolicious", price: 90, emoji: "🥤" },
-  { id: 57, name: "Roserio Shake", category: "Chocolicious", price: 90, emoji: "🥤" },
-  { id: 58, name: "KitKat / Oreo", category: "Chocolicious", price: 90, emoji: "🥤" },
-  { id: 59, name: "Brownie Shake", category: "Chocolicious", price: 120, emoji: "🥤" },
-  { id: 60, name: "Nutella Shake", category: "Chocolicious", price: 120, emoji: "🥤" }
-];
-
-let cart = [];
-let selectedCategory = "All";
-
-const categories = ["All", ...new Set(foods.map(f => f.category))];
-
+// Category buttons
 function renderCategories() {
-  document.getElementById("categories").innerHTML =
-    categories.map(category => `
-      <button class="category ${selectedCategory === category ? "active" : ""}"
-        onclick="filterCategory('${category}')">
-        ${category}
-      </button>
-    `).join("");
+  categoryElement.innerHTML = "";
+
+  Object.keys(menuData).forEach(category => {
+    const btn = document.createElement("button");
+    btn.textContent = category;
+    btn.className = category === activeCategory ? "active" : "";
+
+    btn.onclick = () => {
+      activeCategory = category;
+      renderCategories();
+      renderMenu();
+    };
+
+    categoryElement.appendChild(btn);
+  });
 }
 
-function filterCategory(category) {
-  selectedCategory = category;
-  renderCategories();
-  renderMenu();
-}
-
+// Food menu
 function renderMenu() {
-  const filtered = selectedCategory === "All"
-    ? foods
-    : foods.filter(f => f.category === selectedCategory);
+  menuElement.innerHTML = "";
 
-  document.getElementById("menu").innerHTML =
-    filtered.map(food => `
-      <div class="food-card">
-        <div class="food-emoji">${food.emoji}</div>
-        <div class="food-info">
-          <span class="food-category">${food.category}</span>
-          <h3>${food.name}</h3>
-          <div class="food-bottom">
-            <strong>₹${food.price}</strong>
-            <button class="add-btn" onclick="addToCart(${food.id})">
-              + Add
-            </button>
-          </div>
-        </div>
+  menuData[activeCategory].forEach(item => {
+    const name = item[0];
+    const price = item[1];
+    const qty = getQuantity(name);
+
+    const card = document.createElement("div");
+    card.className = "menu-item";
+
+    card.innerHTML = `
+      <h3>${name}</h3>
+      <p>Freshly prepared with love ❤️</p>
+      <div class="item-bottom">
+        <span class="price">${money(price)}</span>
+        <div class="item-action"></div>
       </div>
-    `).join("");
-}
+    `;
 
-function addToCart(id) {
-  const food = foods.find(f => f.id === id);
-  const existing = cart.find(item => item.id === id);
+    const action = card.querySelector(".item-action");
 
-  if (existing) {
-    existing.quantity++;
-  } else {
-    cart.push({ ...food, quantity: 1 });
-  }
+    if (qty === 0) {
+      action.innerHTML = `<button class="add-btn">ADD +</button>`;
 
-  renderCart();
-}
-
-function changeQuantity(id, amount) {
-  const item = cart.find(i => i.id === id);
-  if (!item) return;
-
-  item.quantity += amount;
-  cart = cart.filter(i => i.quantity > 0);
-
-  renderCart();
-}
-
-function renderCart() {
-  const cartDiv = document.getElementById("cart");
-
-  if (cart.length === 0) {
-    cartDiv.innerHTML = "<p>Your cart is empty.</p>";
-  } else {
-    cartDiv.innerHTML = cart.map(item => `
-      <div class="cart-item">
-        <div>
-          <strong>${item.name}</strong>
-          <p>₹${item.price} each</p>
+      action.querySelector("button").onclick = () => {
+        cart[name] = {price, qty:1};
+        renderMenu();
+        updateCart();
+      };
+    } else {
+      action.innerHTML = `
+        <div class="qty-control">
+          <button class="minus">−</button>
+          <span>${qty}</span>
+          <button class="plus">+</button>
         </div>
+      `;
 
-        <div class="quantity">
-          <button onclick="changeQuantity(${item.id}, -1)">−</button>
-          <span>${item.quantity}</span>
-          <button onclick="changeQuantity(${item.id}, 1)">+</button>
-        </div>
+      action.querySelector(".minus").onclick = () => {
+        cart[name].qty--;
+
+        if (cart[name].qty <= 0) {
+          delete cart[name];
+        }
+
+        renderMenu();
+        updateCart();
+      };
+
+      action.querySelector(".plus").onclick = () => {
+        cart[name].qty++;
+        renderMenu();
+        updateCart();
+      };
+    }
+
+    menuElement.appendChild(card);
+  });
+}
+
+// Cart totals
+function updateCart() {
+  let totalItems = 0;
+  let totalPrice = 0;
+
+  Object.values(cart).forEach(item => {
+    totalItems += item.qty;
+    totalPrice += item.price * item.qty;
+  });
+
+  document.getElementById("cart-count").textContent =
+    totalItems + (totalItems === 1 ? " item" : " items");
+
+  document.getElementById("cart-total").textContent = money(totalPrice);
+  document.getElementById("modal-total").textContent = money(totalPrice);
+
+  renderCartItems();
+}
+
+// Cart popup content
+function renderCartItems() {
+  const cartItems = document.getElementById("cart-items");
+  cartItems.innerHTML = "";
+
+  Object.entries(cart).forEach(([name, item]) => {
+    const row = document.createElement("div");
+    row.className = "cart-row";
+
+    row.innerHTML = `
+      <div>
+        <h4>${name}</h4>
+        <p>${money(item.price)} × ${item.qty}</p>
       </div>
-    `).join("");
-  }
+      <strong>${money(item.price * item.qty)}</strong>
+    `;
 
-  const total = cart.reduce((sum, item) =>
-    sum + item.price * item.quantity, 0
-  );
-
-  document.getElementById("total").innerText = "₹" + total;
+    cartItems.appendChild(row);
+  });
 }
 
-function orderWhatsApp() {
-  if (cart.length === 0) {
-    alert("Please add food items first!");
+// Open cart
+document.getElementById("view-cart").onclick = () => {
+  if (Object.keys(cart).length === 0) {
+    alert("Your cart is empty!");
     return;
   }
 
-  const table = document.getElementById("table").value;
+  cartModal.classList.remove("hidden");
+};
 
-  const items = cart.map(item =>
-    `${item.name} x${item.quantity} = ₹${item.price * item.quantity}`
-  ).join("\n");
+// Close cart
+document.getElementById("close-cart").onclick = () => {
+  cartModal.classList.add("hidden");
+};
 
-  const total = cart.reduce((sum, item) =>
-    sum + item.price * item.quantity, 0
-  );
+cartModal.onclick = (e) => {
+  if (e.target === cartModal) {
+    cartModal.classList.add("hidden");
+  }
+};
 
-  const message =
-    `🍽️ NEW ORDER - Siya's Cafe\n\n` +
-    `Table: ${table}\n\n` +
-    `${items}\n\n` +
-    `Total: ₹${total}\n\n` +
-    `Thank you!`;
+// WhatsApp checkout
+document.getElementById("checkout").onclick = () => {
+  if (Object.keys(cart).length === 0) {
+    alert("Your cart is empty!");
+    return;
+  }
 
-  const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+  const table = tableSelect.value;
+
+  let total = 0;
+  let message = "🍽️ *NEW ORDER - SIYA'S CAFÉ*%0A";
+  message += "🪑 *Table: " + table + "*%0A%0A";
+
+  Object.entries(cart).forEach(([name, item]) => {
+    const subtotal = item.price * item.qty;
+    total += subtotal;
+
+    message += "• " + name + " × " + item.qty;
+    message += " = ₹" + subtotal + "%0A";
+  });
+
+  message += "%0A*Total: ₹" + total + "*%0A";
+  message += "%0AThank you! ❤️";
+
+  const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + message;
 
   window.open(url, "_blank");
-}
+};
 
 renderCategories();
 renderMenu();
-renderCart();
+updateCart();

@@ -4,62 +4,69 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Restaurant Order</title>
+  <title>Siya's Café | Order Online</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div class="hero">
-    <div class="hero-content">
-      <span class="tag">FRESH • TASTY • QUALITY</span>
-      <h1>Welcome to<br>Our Restaurant</h1>
-      <p>Delicious food made with love.</p>
+  <header class="header">
+    <div class="brand">
+      <img src="logo.jpg" alt="Siya's Café Logo" class="logo">
+      <div>
+        <h1>Siya's Café</h1>
+        <p>Fresh • Delicious • Made with Love</p>
+      </div>
     </div>
+  </header>
+
+  <section class="hero">
+    <span class="hero-tag">WELCOME TO SIYA'S</span>
+    <h2>Your cravings.<br>Our creations.</h2>
+    <p>Good food, good mood, every single time.</p>
+  </section>
+
+  <section class="table-selection">
+    <label for="table">Your Table</label>
+    <select id="table">
+      <option value="1">Table 1</option>
+      <option value="2">Table 2</option>
+      <option value="3">Table 3</option>
+      <option value="4">Table 4</option>
+      <option value="5">Table 5</option>
+      <option value="6">Table 6</option>
+      <option value="7">Table 7</option>
+      <option value="8">Table 8</option>
+      <option value="9">Table 9</option>
+      <option value="10">Table 10</option>
+    </select>
+  </section>
+
+  <nav id="categories" class="categories"></nav>
+
+  <main id="menu" class="menu"></main>
+
+  <div id="cart-bar" class="cart-bar">
+    <div class="cart-info">
+      <span id="cart-count">0 items</span>
+      <strong id="cart-total">₹0</strong>
+    </div>
+    <button id="view-cart" type="button">View Cart</button>
   </div>
 
-  <main>
-    <div class="table-select">
-      <label for="table">Your Table</label>
-      <select id="table">
-        <option value="1">Table 1</option>
-        <option value="2">Table 2</option>
-        <option value="3">Table 3</option>
-        <option value="4">Table 4</option>
-        <option value="5">Table 5</option>
-        <option value="6">Table 6</option>
-        <option value="7">Table 7</option>
-        <option value="8">Table 8</option>
-        <option value="9">Table 9</option>
-        <option value="10">Table 10</option>
-      </select>
-    </div>
-
-    <section class="menu-section">
-      <span class="tag">OUR MENU</span>
-      <h2>Explore Dishes</h2>
-
-      <div class="categories" id="categories"></div>
-      <div class="food-grid" id="menu"></div>
-    </section>
-
-    <section class="cart-section">
-      <h2>🛒 Your Cart</h2>
-      <div id="cart"></div>
-
-      <div class="total">
-        <span>Total Amount</span>
-        <strong id="total">₹0</strong>
+  <div id="cart-modal" class="cart-modal hidden">
+    <div class="cart-panel">
+      <button id="close-cart" class="close-cart" type="button">✕</button>
+      <h2>Your Order</h2>
+      <div id="cart-items"></div>
+      <div class="cart-summary">
+        <span>Total</span>
+        <strong id="modal-total">₹0</strong>
       </div>
-
-      <button class="whatsapp-btn" onclick="orderWhatsApp()">
+      <button id="checkout" type="button" class="checkout-btn">
         Order on WhatsApp
       </button>
-
-      <p class="note">Your order will open in WhatsApp.</p>
-    </section>
-  </main>
-
-  <footer>Made with ❤️ for food lovers</footer>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
